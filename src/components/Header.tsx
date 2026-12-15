@@ -108,7 +108,6 @@ export function Header({
                   height={100}
                   style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
                 />
-                {logoSubtext ? <small>{logoSubtext}</small> : null}
               </>
             ) : (
               <>

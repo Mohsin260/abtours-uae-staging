@@ -102,18 +102,6 @@ export function Footer({
                 height={100}
                 style={{ height: '100px', width: 'auto', objectFit: 'contain' }}
               />
-              {logoSubtext ? (
-                <small
-                  style={{
-                    fontSize: '10.5px',
-                    letterSpacing: '0.32em',
-                    marginTop: '5px',
-                    opacity: 0.85,
-                  }}
-                >
-                  {logoSubtext}
-                </small>
-              ) : null}
             </div>
           ) : (
             <b>
