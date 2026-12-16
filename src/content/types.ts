@@ -178,6 +178,7 @@ export interface DestinationItem {
   cardNote: string
   shortDescription: string
   days?: DestinationDayItem[]
+  importantNotes?: string
   included?: string[]
   bestSeason?: string
   tripLength?: string

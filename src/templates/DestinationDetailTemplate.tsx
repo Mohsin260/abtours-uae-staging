@@ -137,6 +137,22 @@ export function DestinationDetailTemplate({
 
             <DestinationDaysAccordion days={destination.days || []} />
 
+            {destination.importantNotes ? (
+              <div className="rv" style={{ marginTop: '34px' }}>
+                <h3 style={{ marginBottom: '16px' }}>Important notes</h3>
+                <p
+                  style={{
+                    fontSize: '18px',
+                    color: '#3C4A66',
+                    maxWidth: '680px',
+                    whiteSpace: 'pre-line',
+                  }}
+                >
+                  {destination.importantNotes}
+                </p>
+              </div>
+            ) : null}
+
             {gallery.length > 0 ? (
               <div className="grid-2 rv" style={{ marginTop: '36px' }}>
                 {gallery.map((img, i) => (

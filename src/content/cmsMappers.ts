@@ -371,6 +371,7 @@ export function mapDestination(
       details: d.details,
       image: d.image ? mediaToAsset(d.image, d.title) : undefined,
     })),
+    importantNotes: doc.importantNotes?.trim() || undefined,
     included: (doc.included || []).map((i) => i.text),
     bestSeason: doc.bestSeason || undefined,
     tripLength: doc.tripLength || undefined,

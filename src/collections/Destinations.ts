@@ -88,6 +88,16 @@ export const Destinations: CollectionConfig = {
       ],
     },
     {
+      name: 'importantNotes',
+      type: 'textarea',
+      label: 'Important notes',
+      maxLength: 1000,
+      admin: {
+        description:
+          'Optional notes shown below the day-by-day itinerary, e.g. rate conditions or what to bring (up to 1,000 characters). Press Enter for a new line.',
+      },
+    },
+    {
       name: 'included',
       type: 'array',
       label: 'What is included',

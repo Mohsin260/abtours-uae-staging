@@ -4324,6 +4324,10 @@ export interface Destination {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Optional notes shown below the day-by-day itinerary, e.g. rate conditions or what to bring (up to 1,000 characters). Press Enter for a new line.
+   */
+  importantNotes?: string | null;
   included?:
     | {
         /**
@@ -9795,6 +9799,7 @@ export interface DestinationsSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  importantNotes?: T;
   included?:
     | T
     | {
