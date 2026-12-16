@@ -1208,6 +1208,12 @@ a:hover > .link .arrow {
   color: #c9d3e6;
 }
 
+/* Keep each input on the bottom of its grid row, so "Interested in"
+   lines up with the From/To date inputs beside it. */
+.enquire form > .field {
+  justify-content: flex-end;
+}
+
 .enquire .full {
   grid-column: 1 / -1;
 }
