@@ -53,5 +53,13 @@ if (process.env.RUN_FIX_CONTENT_ONCE === 'true') {
   })
 }
 
+if (process.env.RUN_LOAD_GUIDES_BLOGS_ONCE === 'true') {
+  console.log('[build:vercel] Running load-guides-blogs --allow-production...')
+  execSync('pnpm tsx scripts/load-guides-blogs.ts --allow-production', {
+    stdio: 'inherit',
+    env: migrationEnv,
+  })
+}
+
 console.log('[build:vercel] Running Next.js production build...')
 execSync('pnpm build', { stdio: 'inherit', env: process.env })
