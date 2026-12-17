@@ -1374,6 +1374,10 @@
   color: #fff;
 }
 
+.cb2b .link:hover {
+  color: var(--sun);
+}
+
 @media (max-width: 860px) {
   .acc-row > button {
     grid-template-columns: 44px 1fr 44px;

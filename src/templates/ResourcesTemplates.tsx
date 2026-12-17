@@ -268,7 +268,7 @@ export function BlogPostTemplate({ post }: { post: BlogPostItem }) {
               </p>
             ))}
             <p style={{ marginTop: '32px' }}>
-              <Link className="link" href="/resources/blog">
+              <Link className="btn btn-line" href="/resources/blog">
                 Back to blog <ArrowIcon />
               </Link>
             </p>
