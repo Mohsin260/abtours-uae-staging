@@ -79,6 +79,7 @@ export const HolidayStyles: CollectionConfig = {
       relationTo: 'destinations',
       hasMany: true,
       admin: {
+        isSortable: true,
         condition: (_, siblingData) => siblingData?.variant !== 'bespoke',
       },
     },

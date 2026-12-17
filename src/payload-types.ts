@@ -2094,6 +2094,7 @@ export interface Faq {
  */
 export interface DayTrip {
   id: number;
+  _order?: string | null;
   /**
    * Card & page title (up to 50 characters).
    */
@@ -2837,6 +2838,7 @@ export interface DayTrip {
  */
 export interface Package {
   id: number;
+  _order?: string | null;
   /**
    * Card & page title (up to 50 characters).
    */
@@ -5328,6 +5330,7 @@ export interface Testimonial {
  */
 export interface Activity {
   id: number;
+  _order?: string | null;
   /**
    * Card & page title (up to 50 characters).
    */
@@ -6133,6 +6136,7 @@ export interface Adventure {
  */
 export interface Ticket {
   id: number;
+  _order?: string | null;
   /**
    * Card & page title (up to 50 characters).
    */
@@ -7910,6 +7914,7 @@ export interface EmiratesSelect<T extends boolean = true> {
  * via the `definition` "activities_select".
  */
 export interface ActivitiesSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   slug?: T;
   emirate?: T;
@@ -8389,6 +8394,7 @@ export interface ActivitiesSelect<T extends boolean = true> {
  * via the `definition` "dayTrips_select".
  */
 export interface DayTripsSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   slug?: T;
   emirate?: T;
@@ -8852,6 +8858,7 @@ export interface DayTripsSelect<T extends boolean = true> {
  * via the `definition` "packages_select".
  */
 export interface PackagesSelect<T extends boolean = true> {
+  _order?: T;
   title?: T;
   slug?: T;
   days?: T;
@@ -9320,6 +9327,7 @@ export interface PackagesSelect<T extends boolean = true> {
  * via the `definition` "tickets_select".
  */
 export interface TicketsSelect<T extends boolean = true> {
+  _order?: T;
   name?: T;
   slug?: T;
   emirate?: T;

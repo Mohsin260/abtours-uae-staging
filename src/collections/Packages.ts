@@ -12,6 +12,8 @@ import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Packages: CollectionConfig = {
   slug: 'packages',
+  orderable: true,
+  defaultSort: '_order',
   labels: {
     singular: 'UAE Package',
     plural: 'UAE Packages',

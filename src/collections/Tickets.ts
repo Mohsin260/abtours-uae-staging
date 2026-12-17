@@ -10,6 +10,8 @@ import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Tickets: CollectionConfig = {
   slug: 'tickets',
+  orderable: true,
+  defaultSort: '_order',
   admin: {
     useAsTitle: 'name',
     group: 'Content',

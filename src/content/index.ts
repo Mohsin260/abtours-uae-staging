@@ -211,6 +211,7 @@ export async function getActivities(
   const res = await payload.find({
     collection: 'activities',
     where: publishedWhere(isDraft),
+    sort: '_order',
     limit: 200,
     depth: 2,
     draft: isDraft,
@@ -222,8 +223,7 @@ export async function getActivities(
       if (a.featuredOnEmiratePage !== b.featuredOnEmiratePage) {
         return a.featuredOnEmiratePage ? -1 : 1
       }
-      if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder
-      return a.title.localeCompare(b.title)
+      return 0
     })
   if (!filter?.emirate) return items
   return items.filter((a) => a.emirate === filter.emirate)
@@ -245,6 +245,7 @@ export async function getDayTrips(
   const res = await payload.find({
     collection: 'dayTrips',
     where: publishedWhere(isDraft),
+    sort: '_order',
     limit: 200,
     depth: 2,
     draft: isDraft,
@@ -271,6 +272,7 @@ export async function getPackages(
   const res = await payload.find({
     collection: 'packages',
     where: publishedWhere(isDraft),
+    sort: '_order',
     limit: 200,
     depth: 2,
     draft: isDraft,
@@ -297,6 +299,7 @@ export async function getTickets(
   const res = await payload.find({
     collection: 'tickets',
     where: publishedWhere(isDraft),
+    sort: '_order',
     limit: 200,
     depth: 2,
     draft: isDraft,

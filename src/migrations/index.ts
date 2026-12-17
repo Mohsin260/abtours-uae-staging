@@ -19,6 +19,7 @@ import * as migration_20261212_134617_phase_20_adventure_outdoor_style from './2
 import * as migration_20261212_135844_phase_21_package_extra_stops from './20261212_135844_phase_21_package_extra_stops';
 import * as migration_20261212_141054_phase_22_per_collection_editorial_tables from './20261212_141054_phase_22_per_collection_editorial_tables';
 import * as migration_20261216_095041_phase_23_destination_important_notes from './20261216_095041_phase_23_destination_important_notes';
+import * as migration_20261217_103316_phase_24_orderable_collections from './20261217_103316_phase_24_orderable_collections';
 
 export const migrations = [
   {
@@ -124,6 +125,11 @@ export const migrations = [
   {
     up: migration_20261216_095041_phase_23_destination_important_notes.up,
     down: migration_20261216_095041_phase_23_destination_important_notes.down,
-    name: '20261216_095041_phase_23_destination_important_notes'
+    name: '20261216_095041_phase_23_destination_important_notes',
+  },
+  {
+    up: migration_20261217_103316_phase_24_orderable_collections.up,
+    down: migration_20261217_103316_phase_24_orderable_collections.down,
+    name: '20261217_103316_phase_24_orderable_collections'
   },
 ];

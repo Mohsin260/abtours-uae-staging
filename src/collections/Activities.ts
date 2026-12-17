@@ -12,6 +12,8 @@ import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Activities: CollectionConfig = {
   slug: 'activities',
+  orderable: true,
+  defaultSort: '_order',
   labels: {
     singular: 'Activity',
     plural: 'Activities',
@@ -25,7 +27,6 @@ export const Activities: CollectionConfig = {
       'emirate',
       'category',
       'featuredOnEmiratePage',
-      'sortOrder',
     ],
     components: {
       beforeListTable: [
@@ -193,6 +194,9 @@ export const Activities: CollectionConfig = {
       name: 'sortOrder',
       type: 'number',
       defaultValue: 0,
+      admin: {
+        hidden: true,
+      },
     },
     {
       name: 'featuredOnEmiratePage',

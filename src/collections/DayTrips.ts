@@ -12,6 +12,8 @@ import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const DayTrips: CollectionConfig = {
   slug: 'dayTrips',
+  orderable: true,
+  defaultSort: '_order',
   admin: {
     useAsTitle: 'title',
     group: 'Content',
