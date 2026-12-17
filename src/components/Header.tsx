@@ -203,9 +203,10 @@ export function Header({
             <button
               type="button"
               className={`mytrip${savedTrips.length > 0 ? ' show' : ''}`}
+              aria-label={`My trip, ${savedTrips.length} ${savedTrips.length === 1 ? 'item' : 'items'}`}
               onClick={() => openQuote(`My trip: ${savedTrips.join(', ')}`)}
             >
-              My trip <b>{savedTrips.length}</b>
+              <span className="mytrip-label">My trip</span> <b>{savedTrips.length}</b>
             </button>
             <Link className="btn btn-green" href={ctaHref}>
               {ctaLabel}
