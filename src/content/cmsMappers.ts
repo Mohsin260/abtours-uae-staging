@@ -452,6 +452,7 @@ export function mapGuide(doc: Guide): GuideItem {
     tag: doc.tag,
     cardImage: mediaToAsset(doc.coverImage, doc.title),
     intro: doc.intro,
+    body: doc.body,
     bodyParagraphs: lexicalToParagraphs(doc.body),
     relatedLinks: relatedLinks.length > 0 ? relatedLinks : undefined,
   }
@@ -471,6 +472,7 @@ export function mapBlogPost(doc: BlogPost): BlogPostItem {
     category: doc.category,
     summary: doc.summary,
     cardImage: mediaToAsset(doc.coverImage, doc.title),
+    body: doc.body,
     bodyParagraphs: lexicalToParagraphs(doc.body),
   }
 }

@@ -6,6 +6,7 @@ import { EnquiryBand } from '@/components/EnquiryBand'
 import { Ornament } from '@/components/Ornament'
 import { PageHero } from '@/components/PageHero'
 import { PlainHero } from '@/components/PlainHero'
+import { RichTextBody } from '@/components/RichTextBody'
 import type { BlogPostItem, FAQGroupItem, GuideItem } from '@/content/types'
 
 export function GuidesListTemplate({ guides }: { guides: GuideItem[] }) {
@@ -88,14 +89,11 @@ export function GuideArticleTemplate({
             >
               {guide.intro}
             </p>
-            {guide.bodyParagraphs.map((paragraph, idx) => (
-              <p
-                key={idx}
-                style={{ color: '#3C4A66', fontSize: '16.5px', marginBottom: '18px' }}
-              >
-                {paragraph}
-              </p>
-            ))}
+            <RichTextBody
+              value={guide.body}
+              fallbackParagraphs={guide.bodyParagraphs}
+              className="prose"
+            />
           </div>
         </div>
       </section>
@@ -259,14 +257,11 @@ export function BlogPostTemplate({ post }: { post: BlogPostItem }) {
             >
               {post.date} · {post.category}
             </p>
-            {post.bodyParagraphs.map((paragraph, idx) => (
-              <p
-                key={idx}
-                style={{ color: '#3C4A66', fontSize: '16.5px', marginBottom: '18px' }}
-              >
-                {paragraph}
-              </p>
-            ))}
+            <RichTextBody
+              value={post.body}
+              fallbackParagraphs={post.bodyParagraphs}
+              className="prose"
+            />
             <p style={{ marginTop: '32px' }}>
               <Link className="btn btn-line" href="/resources/blog">
                 Back to blog <ArrowIcon />

@@ -18,6 +18,7 @@ import { Ornament } from '@/components/Ornament'
 import { PackageRows } from '@/components/PackageRows'
 import { PageHero } from '@/components/PageHero'
 import { PlainHero } from '@/components/PlainHero'
+import { RichTextBody } from '@/components/RichTextBody'
 import { PriceTagIcon } from '@/components/PriceTagIcon'
 import { PriceDisplay } from '@/components/PriceDisplay'
 import { PartnersStripBlock } from '@/components/blocks/PartnersStripBlock'
@@ -777,19 +778,11 @@ export function GeneralBlockRenderer({
     }
 
     case 'richText': {
-      const paragraphs = extractPlainParagraphs(block.body)
       return wrapWithAnchor(
         <section className="pad">
           <div className="wrap" style={{ maxWidth: '820px' }}>
             <div className="rv">
-              {paragraphs.map((p, idx) => (
-                <p
-                  key={idx}
-                  style={{ color: '#3C4A66', fontSize: '16.5px', marginBottom: '18px' }}
-                >
-                  {p}
-                </p>
-              ))}
+              <RichTextBody value={block.body} className="prose" />
             </div>
           </div>
         </section>,

@@ -212,6 +212,7 @@ export interface GuideItem {
   tag: string
   cardImage: MediaAsset
   intro: string
+  body?: unknown
   bodyParagraphs: string[]
   relatedLinks?: Array<{ title: string; href: string; tag: string; image: MediaAsset }>
 }
@@ -223,6 +224,7 @@ export interface BlogPostItem {
   category: string
   summary: string
   cardImage: MediaAsset
+  body?: unknown
   bodyParagraphs: string[]
 }
 

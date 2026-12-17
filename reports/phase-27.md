@@ -29,5 +29,19 @@
 - `pnpm typecheck` (`tsc --noEmit`): passed (exit 0).
 - First dev run (`$env:PLAYWRIGHT_NO_PUSH='1'; pnpm tsx scripts/load-guides-blogs.ts`): `guidesUpdated=6 blogsCreated=2 blogsUpdated=1`.
 - Second dev run (`$env:PLAYWRIGHT_NO_PUSH='1'; pnpm tsx scripts/load-guides-blogs.ts`): `guidesUpdated=6 blogsCreated=0 blogsUpdated=3` (no duplicates).
-- **Note on frontend rendering (`ResourcesTemplates.tsx`):** Per the task rules ("Don't change: ... the templates"), `src/templates/ResourcesTemplates.tsx` and `src/content/cmsMappers.ts` were left untouched. Currently `mapGuide` and `mapBlogPost` use `lexicalToParagraphs(doc.body)` which flattens Lexical nodes into plain `<p>` paragraphs; the CMS records themselves store full Lexical `heading`, `list`, and `bold` nodes from `convertMarkdownToLexical`.
+- **Note on frontend rendering (`ResourcesTemplates.tsx`):** Updated in `27-fix` (see below).
 - **Dev server / screenshots:** `http://localhost:3000` and Chrome DevTools MCP are not running in this session, so live browser screenshots could not be captured.
+
+---
+
+## 27-fix Updates
+1. **Shared RichText renderer (`src/components/RichTextBody.tsx` + `.prose` in `src/app/(frontend)/styles/base.css`):**
+   - Created `src/components/RichTextBody.tsx` to render Lexical `paragraph` (`<p>`), `heading` (`<h2>`/`<h3>`/`<h4>`), `list` (`<ul>`/`<ol>`), `listitem` (`<li>`), `text` (`<strong>` / `<em>` format bit flags), `linebreak` (`<br />`), and `link`/`autolink` (internal `<Link>` vs external `target="_blank" rel="noopener noreferrer"`), falling back to children for unknown nodes and `fallbackParagraphs` when `value` is absent.
+   - Added `.prose` typography and spacing styles to `src/app/(frontend)/styles/base.css`.
+2. **Used in all 3 detail/block renderers:**
+   - Added `body?: unknown` to `GuideItem` and `BlogPostItem` (`src/content/types.ts`) and mapped `body: doc.body` in `mapGuide` and `mapBlogPost` (`src/content/cmsMappers.ts`), while keeping `bodyParagraphs` / `lexicalToParagraphs` intact.
+   - Updated `GuideDetailTemplate` and `BlogPostTemplate` (`src/templates/ResourcesTemplates.tsx`) to render `<RichTextBody value={...} fallbackParagraphs={...} className="prose" />`.
+   - Updated `case 'richText'` in `src/components/GeneralBlockRenderer.tsx` to render `<RichTextBody value={block.body} className="prose" />`.
+3. **Blog 1 cover image fallback (`scripts/load-guides-blogs.ts`):**
+   - Updated `BLOG_COVER_FILENAMES` so Blog 1 checks `['Gemini_Generated_Dubai_Creek_Image.jpg', 'Dubai Creek Dhow Cruise.jpg']` and uses the first image found in Media.
+   - Re-ran `pnpm lint` (exit 0), `pnpm typecheck` (exit 0), and `$env:PLAYWRIGHT_NO_PUSH='1'; pnpm tsx scripts/load-guides-blogs.ts`.

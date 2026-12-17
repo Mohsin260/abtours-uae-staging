@@ -37,10 +37,10 @@ const GUIDE_SLUGS_BY_NUM: Record<number, string> = {
   6: 'easy-visa-trips-from-the-uae',
 }
 
-const BLOG_COVER_FILENAMES: Record<number, string> = {
-  1: 'Gemini_Generated_Dubai_Creek_Image.jpg',
-  2: 'Gemini_Souq Al Arsah Sharjah_Generated_Image.jpg',
-  3: 'unsplash-1540575467063-178a50c2df87-1800.jpg',
+const BLOG_COVER_FILENAMES: Record<number, string[]> = {
+  1: ['Gemini_Generated_Dubai_Creek_Image.jpg', 'Dubai Creek Dhow Cruise.jpg'],
+  2: ['Gemini_Souq Al Arsah Sharjah_Generated_Image.jpg'],
+  3: ['unsplash-1540575467063-178a50c2df87-1800.jpg'],
 }
 
 function toSlug(val: string): string {
@@ -197,8 +197,17 @@ async function run() {
         overrideAccess: true,
       })
       const doc = existing.docs[0]
-      const coverFilename = BLOG_COVER_FILENAMES[item.num]
-      const coverId = coverFilename ? await findMediaIdByFilename(payload, coverFilename) : undefined
+      const candidates = BLOG_COVER_FILENAMES[item.num] || []
+      let coverFilename: string | undefined
+      let coverId: number | undefined
+      for (const candidate of candidates) {
+        const id = await findMediaIdByFilename(payload, candidate)
+        if (id) {
+          coverFilename = candidate
+          coverId = id
+          break
+        }
+      }
 
       if (doc) {
         const updateData: Record<string, unknown> = {

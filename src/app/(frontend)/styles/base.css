@@ -300,6 +300,64 @@ a:hover > .link .arrow {
   transform: translateX(5px);
 }
 
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  color: #3c4a66;
+  font-size: 16.5px;
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.prose h2 {
+  font-family: var(--serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 28px);
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 40px 0 14px;
+}
+
+.prose h3 {
+  font-family: var(--serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(19px, 2vw, 21px);
+  line-height: 1.25;
+  color: var(--navy);
+  margin: 28px 0 10px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 22px;
+  margin: 0 0 18px;
+}
+
+.prose li {
+  color: #3c4a66;
+  font-size: 16.5px;
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.prose a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.prose a:hover {
+  color: var(--blue-deep);
+}
+
 /* Header & Navigation (C6) */
 .site-header {
   position: fixed;
