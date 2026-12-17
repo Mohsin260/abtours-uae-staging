@@ -61,5 +61,13 @@ if (process.env.RUN_LOAD_GUIDES_BLOGS_ONCE === 'true') {
   })
 }
 
+if (process.env.RUN_LOAD_LEGAL_ONCE === 'true') {
+  console.log('[build:vercel] Running load-legal-pages --allow-production...')
+  execSync('pnpm tsx scripts/load-legal-pages.ts --allow-production', {
+    stdio: 'inherit',
+    env: migrationEnv,
+  })
+}
+
 console.log('[build:vercel] Running Next.js production build...')
 execSync('pnpm build', { stdio: 'inherit', env: process.env })
