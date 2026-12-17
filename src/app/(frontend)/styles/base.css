@@ -456,6 +456,9 @@ a:hover > .link .arrow {
   box-shadow: 0 30px 60px rgba(24, 33, 63, 0.16);
   display: none;
   border-top: 1px solid var(--line);
+  max-height: calc(100vh - 161px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .navitem.open .drop {
@@ -837,6 +840,12 @@ a:hover > .link .arrow {
 .page-hero .hero-copy {
   padding-top: 190px;
   padding-bottom: 80px;
+}
+
+@media (min-width: 621px) and (max-width: 1080px) {
+  .page-hero .hero-copy {
+    padding-top: 205px;
+  }
 }
 
 @media (max-width: 620px) {

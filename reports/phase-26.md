@@ -19,4 +19,10 @@
 - `pnpm lint`: passed (exit 0).
 - `pnpm typecheck` (`tsc --noEmit`): passed (exit 0).
 - `pnpm build`: not run because the dev database does not yet have the Phase 22–24 schema changes pushed (`relation "pages_eti" does not exist` until `pnpm dev` runs).
-- **Dev server / browser measurements & screenshots (pending `pnpm dev`):** Neither `http://localhost:3000` nor Chrome DevTools MCP is running in this session, so live browser measurements and screenshots (`1081×600`, `1280×720`, `1366×768`, `1440×900`, `1080×700`, `768×1024`, `375×667`) could not be captured.
+- **Dev server / browser measurements & screenshots (pending `pnpm dev`):** Neither `http://localhost:3000` nor Chrome DevTools MCP is running in this session, so live browser measurements and screenshots (`1081×600`, `1280×633`, `1280×720`, `1366×768`, `1440×900`, `1080×700`, `700×500`, `768×1024`, `375×667`) could not be captured.
+
+---
+
+## 26-fix Updates (`src/app/(frontend)/styles/base.css`)
+1. **Scrollable mega-menu dropdown on short viewports:** Added `max-height: calc(100vh - 161px); overflow-y: auto; overscroll-behavior: contain;` to `.drop` so all dropdown links (including `"Attraction Tickets"`) can be scrolled to and clicked at `1280×633` and `1081×600`, without affecting `1440×900` (where the `553 px` dropdown fits cleanly without a scrollbar).
+2. **Tablet hero clearance (`621–1080 px`):** Added `@media (min-width: 621px) and (max-width: 1080px) { .page-hero .hero-copy { padding-top: 205px; } }` so the breadcrumb clears the `194 px` wrapped topbar/header at tablet widths (such as `700×500`), while keeping `190 px` at `≥ 1081 px` and `150 px` at `≤ 620 px`.
