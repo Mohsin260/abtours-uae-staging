@@ -5288,6 +5288,7 @@ export interface Partner {
  */
 export interface Testimonial {
   id: number;
+  _order?: string | null;
   quote: string;
   name: string;
   countryOrCompany: string;
@@ -10318,6 +10319,7 @@ export interface PartnersSelect<T extends boolean = true> {
  * via the `definition` "testimonials_select".
  */
 export interface TestimonialsSelect<T extends boolean = true> {
+  _order?: T;
   quote?: T;
   name?: T;
   countryOrCompany?: T;

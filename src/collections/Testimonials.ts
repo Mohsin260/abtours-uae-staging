@@ -5,6 +5,8 @@ import { revalidateAfterDelete, revalidatePage } from '../hooks/revalidatePage'
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
+  orderable: true,
+  defaultSort: '_order',
   admin: {
     useAsTitle: 'name',
     group: 'Content',

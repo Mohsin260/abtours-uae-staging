@@ -587,6 +587,7 @@ export async function getTestimonials(isDraft = false): Promise<TestimonialItem[
   const res = await payload.find({
     collection: 'testimonials',
     where: publishedWhere(isDraft),
+    sort: '_order',
     limit: 100,
     depth: 1,
     draft: isDraft,
