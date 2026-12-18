@@ -66,3 +66,15 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
 - `$env:PLAYWRIGHT_NO_PUSH='1'; pnpm tsx scripts/load-testimonials.ts` (committed file, all `pending`): printed `No consented testimonials yet, nothing changed` and exited 0 without touching the DB.
 - `--file` validation test (`TESTIMONIAL 9` marked `Consent: yes` with `[Sender's name]`): exited 1 before any DB write with `Error: [TESTIMONIAL 9] Consent is "yes" but placeholder "[" is still present in Name ("[Sender's name]") or Country or company ("Emerald").`.
 - `--file` 3-`yes` dry-run on dev DB (`PLAYWRIGHT_NO_PUSH=1`): failed on `payload.find` with `column testimonials._order does not exist` because the dev DB uses dev-push mode (`pnpm payload migrate` fails on `20261121_074209_initial` where `enum_users_role` already exists) and `pnpm dev` has not pushed the Phase 22–29 schema changes yet. Once `pnpm dev` pushes `_order` onto `testimonials`, re-run the `--file` tests (3 `yes`, idempotency, `no` unpublish, and admin drag-and-drop).
+
+---
+
+## 29-fix
+1. **Unpublish main document (`scripts/load-testimonials.ts`):**
+   - In the `Consent: no` branch, removed `draft: true` and `consentGiven: false` from `payload.update`, calling `payload.update({ collection: 'testimonials', id: existing.id, data: { _status: 'draft' }, overrideAccess: true })` so the main `testimonials` row is set to `draft` (removing it from `getTestimonials()` on the website) without failing `consentGiven` validation.
+2. **Skip drafts in `_order` re-keying (`scripts/load-testimonials.ts`):**
+   - Filtered `otherPublishedDocs` to exclude `deletedIds`, `loadedIdSet`, `unpublishedIds`, and `doc._status === 'draft'`, so only loaded testimonials and other published testimonials are re-keyed with `generateNKeysBetween` (without `draft: true`). Drafts are left untouched.
+3. **Verification:**
+   - `pnpm lint`: passed (exit 0).
+   - `pnpm typecheck` (`tsc --noEmit`): passed (exit 0).
+   - `--file` 3-`yes` dry-run on dev DB (`PLAYWRIGHT_NO_PUSH=1`): still returns `column testimonials._order does not exist` because `_order` has not yet been pushed to the dev DB.

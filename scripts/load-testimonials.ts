@@ -164,6 +164,7 @@ async function run() {
   }
 
   const loadedIds: number[] = []
+  const unpublishedIds = new Set<number>()
   for (const item of items) {
     const existing = byQuote.get(item.quote.trim())
 
@@ -215,14 +216,13 @@ async function run() {
           await payload.update({
             collection: 'testimonials',
             id: existing.id,
-            draft: true,
             data: {
-              consentGiven: false,
               _status: 'draft',
             },
             overrideAccess: true,
           })
         }
+        unpublishedIds.add(existing.id)
         unpublished++
       } else {
         skipped++
@@ -234,24 +234,21 @@ async function run() {
 
   if (!dryRun && loadedIds.length > 0) {
     const loadedIdSet = new Set(loadedIds)
-    const otherDocs = existingDocs.filter(
-      (doc) => !deletedIds.has(doc.id) && !loadedIdSet.has(doc.id),
+    const otherPublishedDocs = existingDocs.filter(
+      (doc) =>
+        !deletedIds.has(doc.id) &&
+        !loadedIdSet.has(doc.id) &&
+        !unpublishedIds.has(doc.id) &&
+        doc._status !== 'draft',
     )
-    const statusById = new Map<number, 'published' | 'draft'>()
-    for (const id of loadedIds) statusById.set(id, 'published')
-    for (const d of otherDocs) statusById.set(d.id, d._status === 'draft' ? 'draft' : 'published')
 
-    const orderedIds = [...loadedIds, ...otherDocs.map((d) => d.id)]
+    const orderedIds = [...loadedIds, ...otherPublishedDocs.map((d) => d.id)]
     const keys = generateNKeysBetween(null, null, orderedIds.length)
     for (let i = 0; i < orderedIds.length; i++) {
-      const id = orderedIds[i]
-      const targetKey = keys[i]
-      const isDraft = statusById.get(id) === 'draft'
       await payload.update({
         collection: 'testimonials',
-        id,
-        ...(isDraft ? { draft: true } : {}),
-        data: { _order: targetKey },
+        id: orderedIds[i],
+        data: { _order: keys[i] },
         overrideAccess: true,
       })
     }
