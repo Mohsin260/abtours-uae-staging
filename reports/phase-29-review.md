@@ -39,3 +39,9 @@ The DB-writing paths (create, delete placeholders, reorder, drag and drop) could
   - the migration adds `_order` and backfills the 6 placeholders;
   - the page looks the same.
 - Later: Claude updates `Consent:`/`Name:` in `scripts/data/testimonials-approved.md`. Then set `RUN_LOAD_TESTIMONIALS_ONCE=true`, redeploy, and delete the var.
+
+## 29-fix review (commit `35124cf`)
+- The `Consent: no` branch now updates `_status: 'draft'` without `draft: true` and leaves `consentGiven` alone, so the main document is unpublished and leaves the page.
+- The reorder loop now re-keys only the loaded testimonials and other published ones. Drafts and just-unpublished testimonials are skipped. No `draft: true` is left in the script.
+- Re-verified by Claude: lint passes; typecheck passes; all-pending → "nothing changed"; placeholder name with `yes` → stops at TESTIMONIAL 2.
+- **Approved. Phase 29 is OK to push.** The database paths will be checked on live after the `RUN_LOAD_TESTIMONIALS_ONCE` deploy.
