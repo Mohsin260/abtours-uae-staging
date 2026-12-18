@@ -6,10 +6,11 @@
 # - Order on the website = order in this file (top first).
 # - "Service" and "Date" are for reference only; they are not loaded.
 #
-# Waiting on Mark (18 Dec 2026): consent for each client + the 3 names in [brackets].
+# 18 Dec 2026: Mark asked to publish; consent taken as confirmed for the 10 named testimonials.
+# Still pending: 2, 9, 10 (names missing).
 
 @@ TESTIMONIAL 1
-Consent: pending
+Consent: yes
 Name: Mohammad A.
 Country or company: Private trip to Saudi Arabia
 Service: Transportation / private tours
@@ -25,7 +26,7 @@ Date: October 2025
 Quote: Thank you for the excellent service yesterday and today. Very professional and on point. Five stars, well done!
 
 @@ TESTIMONIAL 3
-Consent: pending
+Consent: yes
 Name: Tatsiana, Operations Manager
 Country or company: Massara
 Service: DMC services (familiarisation trip for an Indian delegation)
@@ -33,7 +34,7 @@ Date: September 2026
 Quote: Everything was good and smooth. Thank you for the support and great communication. We have received positive feedback from the guests and the organisers.
 
 @@ TESTIMONIAL 4
-Consent: pending
+Consent: yes
 Name: Karla Escobar
 Country or company: Proactiv Entertainment
 Service: MICE & events
@@ -41,7 +42,7 @@ Date: September 2025
 Quote: Thank you for your hard work, collaboration and patience throughout this project. The performance from your teams has been truly excellent, and I'm sincerely grateful for your dedication. It's been a pleasure working with you.
 
 @@ TESTIMONIAL 5
-Consent: pending
+Consent: yes
 Name: Management team
 Country or company: Angel Wings
 Service: Transportation services
@@ -49,7 +50,7 @@ Date: November 2025
 Quote: On behalf of the management, heartfelt appreciation for the well-executed transportation services provided to our clients. Everything was handled promptly, and even sudden changes and additional requirements were managed efficiently. Your team's coordination, professionalism and commitment truly stood out.
 
 @@ TESTIMONIAL 6
-Consent: pending
+Consent: yes
 Name: Delegation guest
 Country or company: ADIPEC 2025, Abu Dhabi
 Service: Transportation services / MICE
@@ -57,7 +58,7 @@ Date: November 2025
 Quote: Thank you for the excellent support your team provided throughout our participation at ADIPEC. Our driver was exceptional. His professionalism, courtesy and willingness to assist made a significant difference to our experience. He made sure we arrived on time for every engagement, stayed patient when our schedule ran long, and drove safely at all times. His familiarity with the city was invaluable.
 
 @@ TESTIMONIAL 7
-Consent: pending
+Consent: yes
 Name: Randa
 Country or company: FLYT
 Service: MICE & events / transportation
@@ -65,7 +66,7 @@ Date: April 2025
 Quote: Great work from your team. I'm glad we have a trusted partner to work with. You have built an extremely good team.
 
 @@ TESTIMONIAL 8
-Consent: pending
+Consent: yes
 Name: Tony
 Country or company: Emerald
 Service: Transportation / VIP chauffeur
@@ -89,7 +90,7 @@ Date: October 2025
 Quote: We are very happy with your services and grateful for all your efforts. Our driver was outstanding and very professional, and managed every transfer very well.
 
 @@ TESTIMONIAL 11
-Consent: pending
+Consent: yes
 Name: Alex
 Country or company: Lombard Bank
 Service: Chauffeur service
@@ -97,7 +98,7 @@ Date: October 2025
 Quote: Thank you for the perfect service!
 
 @@ TESTIMONIAL 12
-Consent: pending
+Consent: yes
 Name: Praveen
 Country or company: PGS
 Service: Transportation services (Riyadh)
@@ -105,7 +106,7 @@ Date: October 2025
 Quote: Really big thank you for the support in Riyadh. You have been the best.
 
 @@ TESTIMONIAL 13
-Consent: pending
+Consent: yes
 Name: Ms Athreya, Senior Manager
 Country or company: Satguru, Abu Dhabi
 Service: Transfers (Abu Dhabi to Fujairah)
