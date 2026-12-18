@@ -15,6 +15,7 @@ export function FloatingWhatsApp({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={`${label} on WhatsApp`}
       data-toast={
         digits
           ? undefined

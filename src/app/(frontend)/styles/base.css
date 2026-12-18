@@ -3,6 +3,7 @@
 :root {
   --wrap: 1240px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wa-clearance: 92px;
 }
 
 * {
@@ -1549,7 +1550,7 @@ footer a:hover {
 
 footer .bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 22px 24px;
+  padding: 22px 24px var(--wa-clearance);
   font-size: 13px;
   display: flex;
   justify-content: space-between;
@@ -1599,6 +1600,12 @@ footer .brand b span:nth-child(2) {
   text-decoration: none;
   font-weight: 500;
   box-shadow: 0 12px 30px rgba(20, 26, 46, 0.25);
+  transition: opacity 0.25s var(--ease);
+}
+
+body:has(select:focus, input:focus, textarea:focus) .wa {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .wa span {
@@ -1626,6 +1633,28 @@ footer .brand b span:nth-child(2) {
   border-radius: 50%;
   padding: 4px;
   box-sizing: content-box;
+}
+
+@media (max-width: 620px) {
+  .wa {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    gap: 0;
+  }
+  .wa span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 }
 
 .toast {
