@@ -311,7 +311,22 @@ export async function POST(req: Request) {
     `<ul>${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`,
   ].join('')
 
-  if (recipient) {
+  if (recipient && payload.email?.name === 'console') {
+    const msg =
+      'Email is not set up on the server (SMTP settings missing in Vercel). The enquiry is saved here in the CMS.'
+    payload.logger.warn(
+      `[enquiry] Email not sent for enquiry ${enquiryDoc.id}: SMTP adapter is not configured (console adapter active).`,
+    )
+    await payload.update({
+      collection: 'enquiries',
+      id: enquiryDoc.id,
+      data: {
+        emailStatus: 'not sent',
+        emailError: msg,
+      },
+      overrideAccess: true,
+    })
+  } else if (recipient) {
     try {
       await payload.sendEmail({
         to: recipient,

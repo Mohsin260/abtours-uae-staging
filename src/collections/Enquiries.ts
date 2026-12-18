@@ -15,6 +15,7 @@ export const Enquiries: CollectionConfig = {
       'route',
       'interestedIn',
       'status',
+      'emailStatus',
       'owner',
     ],
     components: {
