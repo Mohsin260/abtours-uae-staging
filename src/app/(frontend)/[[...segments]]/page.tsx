@@ -63,10 +63,9 @@ export async function generateMetadata({
 }: {
   params: Promise<{ segments?: string[] }>
 }): Promise<Metadata> {
-  const [{ segments = [] }, { isEnabled: isDraft }] = await Promise.all([
-    params,
-    draftMode(),
-  ])
+  const [{ segments: rawSegments = [] }, { isEnabled: isDraft }] =
+    await Promise.all([params, draftMode()])
+  const segments = rawSegments[0] === 'ar' ? rawSegments.slice(1) : rawSegments
   return buildPageMetadata(segments, isDraft)
 }
 
@@ -229,12 +228,13 @@ export default async function CatchAllPage({
   params: Promise<{ segments?: string[] }>
   searchParams?: Promise<{ emirate?: string }>
 }) {
-  const [{ segments = [] }, resolvedSearch, { isEnabled: isDraft }] =
+  const [{ segments: rawSegments = [] }, resolvedSearch, { isEnabled: isDraft }] =
     await Promise.all([
       params,
       searchParams ?? Promise.resolve({} as { emirate?: string }),
       draftMode(),
     ])
+  const segments = rawSegments[0] === 'ar' ? rawSegments.slice(1) : rawSegments
   const searchEmirate = resolvedSearch?.emirate || undefined
   const baseUrl = getBaseUrl()
   const currentPath = segments.length === 0 ? '/' : `/${segments.join('/')}`
