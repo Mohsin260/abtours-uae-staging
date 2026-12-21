@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useCallback, useEffect, useState } from 'react'
 import { ArrowIcon } from './ArrowIcon'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { useSiteShell } from './SiteShellContext'
 import type { HeaderProps } from './types'
 
@@ -75,16 +76,19 @@ export function Header({
           <div className="wrap">
             <span>{tagline}</span>
             <nav aria-label="Top links">
-              {topLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  lang={link.lang}
-                  data-toast={link.toastMessage}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {topLinks
+                .filter((link) => link.lang !== 'ar' && link.label.trim() !== 'العربية')
+                .map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    lang={link.lang}
+                    data-toast={link.toastMessage}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              <LanguageSwitcher />
             </nav>
           </div>
         </div>
@@ -111,7 +115,7 @@ export function Header({
               </>
             ) : (
               <>
-                <b>
+                <b className="notranslate" translate="no">
                   <span>{logoPrimary}</span>
                   <span>{logoSecondary}</span>
                 </b>
@@ -265,7 +269,10 @@ export function Header({
               ))}
             </details>
           ))}
-          <p style={{ marginTop: '30px' }}>
+          <div className="menu-lang-row">
+            <LanguageSwitcher />
+          </div>
+          <p style={{ marginTop: '20px' }}>
             <Link
               className="btn btn-green"
               href={ctaHref}
