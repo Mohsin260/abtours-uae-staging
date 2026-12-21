@@ -1,0 +1,284 @@
+/* Hide Google Translate chrome completely on /ar routes */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe-OiiCO,
+.VIpgJd-ZVi9od-aZ2wEe,
+.VIpgJd-ZVi9od-SmfZ-OEVmcd,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+.goog-text-highlight {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#google_translate_element,
+#google_translate_element.skiptranslate,
+.goog-te-gadget,
+.goog-te-gadget-simple {
+  position: fixed !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.translated-rtl,
+html.translated-ltr,
+html.translated-rtl body,
+html.translated-ltr body {
+  top: 0 !important;
+  position: static !important;
+  margin-top: 0 !important;
+}
+
+/* Language switcher in topbar & mobile menu */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-decoration: none;
+}
+
+.lang-switch:hover {
+  opacity: 0.85;
+}
+
+.menu-lang-row {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.menu-lang-row .lang-switch {
+  font-size: 16px;
+  color: #fff;
+}
+
+/* =========================================================
+   Full RTL Support for /ar/* routes
+   ========================================================= */
+html[dir='rtl'] {
+  direction: rtl;
+}
+
+html[dir='rtl'] body {
+  direction: rtl;
+  font-family: var(--arabic-sans), var(--sans), system-ui, sans-serif;
+  text-align: right;
+  line-height: 1.75;
+}
+
+html[dir='rtl'] #main h1,
+html[dir='rtl'] #main h2,
+html[dir='rtl'] #main h3,
+html[dir='rtl'] .serif,
+html[dir='rtl'] .drawer h2,
+html[dir='rtl'] .drop h3,
+html[dir='rtl'] .menu summary {
+  font-family: var(--arabic-sans), var(--serif), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+html[dir='rtl'] .eyebrow {
+  font-family: var(--arabic-sans), var(--mono), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[dir='rtl'] .eyebrow::before {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
+html[dir='rtl'] .sr:focus {
+  left: auto;
+  right: 12px;
+}
+
+/* Flip directional arrow icons */
+html[dir='rtl'] .arrow {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .btn:hover .arrow,
+html[dir='rtl'] .link:hover .arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* Keep brand names / numbers LTR cleanly */
+html[dir='rtl'] .notranslate,
+html[dir='rtl'] input[type='tel'],
+html[dir='rtl'] input[type='email'],
+html[dir='rtl'] input[type='url'] {
+  unicode-bidi: isolate;
+}
+
+html[dir='rtl'] input[type='tel'],
+html[dir='rtl'] input[type='email'],
+html[dir='rtl'] input[type='url'] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Header, nav & mobile menu */
+html[dir='rtl'] .bar-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 1020px) {
+  html[dir='rtl'] .bar-actions {
+    margin-right: auto;
+    margin-left: 0;
+  }
+}
+
+html[dir='rtl'] .menu-close {
+  right: auto;
+  left: 24px;
+}
+
+/* Lists & prose */
+html[dir='rtl'] .prose ul,
+html[dir='rtl'] .prose ol {
+  padding-left: 0;
+  padding-right: 22px;
+}
+
+html[dir='rtl'] .editorial ul,
+html[dir='rtl'] .inc ul {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
+html[dir='rtl'] .crows a:hover {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
+/* Badges, tags, hearts & video chips */
+html[dir='rtl'] .tag {
+  left: auto;
+  right: 16px;
+}
+
+html[dir='rtl'] .heart {
+  right: auto;
+  left: 16px;
+}
+
+html[dir='rtl'] .vchip,
+html[dir='rtl'] .em-card .vchip,
+html[dir='rtl'] .adv-card .badge {
+  right: auto;
+  left: 18px;
+}
+
+html[dir='rtl'] .adv-card .num {
+  left: auto;
+  right: 22px;
+}
+
+/* Accordions, FAQs & chapters */
+html[dir='rtl'] .faq-btn,
+html[dir='rtl'] .acc-row > button,
+html[dir='rtl'] .cine-grid .chapters button {
+  text-align: right;
+}
+
+html[dir='rtl'] .acc-inner {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html[dir='rtl'] .cine-grid .chapters button i {
+  left: auto;
+  right: 0;
+}
+
+/* Hero & search panel */
+html[dir='rtl'] .ch-count {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir='rtl'] .spanel .go {
+  right: auto;
+  left: 30px;
+}
+
+html[dir='rtl'] .screen .label {
+  left: auto;
+  right: 28px;
+}
+
+html[dir='rtl'] .moments figcaption {
+  left: auto;
+  right: 12px;
+}
+
+/* Facts grid dividers */
+html[dir='rtl'] .facts div {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir='rtl'] .facts div:last-child {
+  border-left: 0;
+}
+
+/* Timeline */
+html[dir='rtl'] .timeline::before {
+  left: auto;
+  right: 23px;
+}
+
+/* Quote drawer */
+html[dir='rtl'] .drawer {
+  right: auto;
+  left: 0;
+  transform: translateX(-100%);
+}
+
+html[dir='rtl'] .drawer.open {
+  transform: translateX(0);
+}
+
+html[dir='rtl'] .drawer .x {
+  right: auto;
+  left: 18px;
+}
+
+/* Floating WhatsApp button */
+html[dir='rtl'] .wa {
+  right: auto;
+  left: 24px;
+}

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import { DM_Mono, Instrument_Serif, Inter_Tight } from 'next/font/google'
-import { draftMode } from 'next/headers'
+import { Cairo, DM_Mono, Instrument_Serif, Inter_Tight } from 'next/font/google'
+import { draftMode, headers } from 'next/headers'
 import Script from 'next/script'
 import React from 'react'
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp'
 import { Footer } from '@/components/Footer'
+import { GoogleTranslate } from '@/components/GoogleTranslate'
 import { Header } from '@/components/Header'
 import { JsonLd } from '@/components/JsonLd'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
@@ -16,6 +17,14 @@ import { getCMSSiteShell } from '@/content/globals'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/sections.css'
+import './styles/rtl.css'
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--arabic-sans',
+  display: 'swap',
+})
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -51,10 +60,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
-  const [{ isEnabled: isDraftMode }, shell] = await Promise.all([
+  const [{ isEnabled: isDraftMode }, shell, headerList] = await Promise.all([
     draftMode(),
     getCMSSiteShell(),
+    headers(),
   ])
+  const isArabic = headerList.get('x-site-lang') === 'ar'
   const {
     header,
     footer,
@@ -70,11 +81,17 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 
   return (
     <html
-      lang="en"
-      className={`${instrumentSerif.variable} ${interTight.variable} ${dmMono.variable}`}
+      lang={isArabic ? 'ar' : 'en'}
+      dir={isArabic ? 'rtl' : 'ltr'}
+      className={`${instrumentSerif.variable} ${interTight.variable} ${dmMono.variable} ${cairo.variable}`}
       style={colourStyle as React.CSSProperties}
+      suppressHydrationWarning
     >
       <body>
+        <Script id="rtl-dir-guard" strategy="beforeInteractive">
+          {`(function(){var p=window.location.pathname;var ar=p==='/ar'||p.indexOf('/ar/')===0;var h=document.documentElement;h.lang=ar?'ar':'en';h.dir=ar?'rtl':'ltr';if(ar){document.cookie='googtrans=/en/ar; path=/; SameSite=Lax';}})();`}
+        </Script>
+        <GoogleTranslate />
         <JsonLd data={travelAgencyJsonLd} />
         {isGtm && analyticsId ? (
           <Script id="gtm-script" strategy="afterInteractive">
