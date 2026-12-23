@@ -229,6 +229,7 @@ export interface Media {
    * Non-blocking warning shown when an uploaded image is under 2400 px wide.
    */
   heroWidthWarning?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -6646,6 +6647,7 @@ export interface MediaSelect<T extends boolean = true> {
   caption?: T;
   credit?: T;
   heroWidthWarning?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

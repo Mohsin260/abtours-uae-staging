@@ -124,7 +124,9 @@ html[dir='rtl'] .sr:focus {
 }
 
 /* Flip directional arrow icons */
-html[dir='rtl'] .arrow {
+html[dir='rtl'] .arrow,
+html[dir='rtl'] .ch-count button,
+html[dir='rtl'] .rail-nav button {
   transform: scaleX(-1);
 }
 
