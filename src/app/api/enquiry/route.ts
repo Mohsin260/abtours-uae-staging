@@ -2,6 +2,7 @@ import config from '@payload-config'
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import { normalizePhone } from '@/collections/Clients'
+import { buildEnquiryEmail } from '@/lib/enquiryEmail'
 import {
   determineEnquiryRoute,
   type EnquirySubmission,
@@ -10,7 +11,6 @@ import {
 } from '@/lib/enquiryUtils'
 import { checkEnquiryRateLimit } from '@/lib/rateLimit'
 import {
-  cleanReplyTime,
   DEFAULT_ERROR_MESSAGE,
   formatSuccessMessage,
 } from '@/lib/formatEnquiryMessage'
@@ -88,14 +88,6 @@ function buildInterestedIn(input: EnquirySubmission): string {
   if (input.type === 'consultation') return input.consultationTopic
   if (input.type === 'partner') return input.interestedIn || input.partnerType
   return input.interestedIn || 'Enquiry band'
-}
-
-function escapeHtml(val: string): string {
-  return val
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
 }
 
 export async function POST(req: Request) {
@@ -291,25 +283,15 @@ export async function POST(req: Request) {
   const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin
   const adminUrl = `${origin}/admin/collections/enquiries/${enquiryDoc.id}`
 
-  const lines = Object.entries(rawSubmission)
-    .filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0))
-    .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : String(v)}`)
-
-  const textBody = [
-    `New enquiry (${data.type}) — Route: ${route.toUpperCase()}`,
-    `Source page: ${data.sourcePage || '/'}`,
-    `Admin link: ${adminUrl}`,
-    '',
-    ...lines,
-  ].join('\n')
-
-  const htmlBody = [
-    `<h2>New enquiry (${escapeHtml(data.type)})</h2>`,
-    `<p><strong>Route:</strong> ${escapeHtml(route.toUpperCase())}<br/>`,
-    `<strong>Source page:</strong> ${escapeHtml(data.sourcePage || '/')}<br/>`,
-    `<strong>Admin link:</strong> <a href="${escapeHtml(adminUrl)}">${escapeHtml(adminUrl)}</a></p>`,
-    `<ul>${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`,
-  ].join('')
+  const emailContent = buildEnquiryEmail({
+    data,
+    route,
+    interestedIn,
+    enquiryId: enquiryDoc.id,
+    adminUrl,
+    siteOrigin: origin,
+    submittedAt: enquiryDoc.createdAt ? new Date(enquiryDoc.createdAt) : new Date(),
+  })
 
   if (recipient && payload.email?.name === 'console') {
     const msg =
@@ -330,9 +312,12 @@ export async function POST(req: Request) {
     try {
       await payload.sendEmail({
         to: recipient,
-        subject: `[AB Tours UAE · ${route.toUpperCase()}] New ${data.type.replace(/_/g, ' ')}: ${interestedIn}`,
-        text: textBody,
-        html: htmlBody,
+        ...(cFields.email && /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(cFields.email)
+          ? { replyTo: cFields.email }
+          : {}),
+        subject: emailContent.subject,
+        text: emailContent.text,
+        html: emailContent.html,
       })
       await payload.update({
         collection: 'enquiries',
@@ -371,18 +356,12 @@ export async function POST(req: Request) {
           ? msgs?.partnerSuccess
           : msgs?.quickEnquirySuccess
 
-  const replyPromise = cleanReplyTime(formSettings?.replyTimePromise)
-  const successMessage = formatSuccessMessage(
-    templateByType,
-    data.name || '',
-    replyPromise,
-  )
+  const successMessage = formatSuccessMessage(templateByType, data.name || '')
 
   return NextResponse.json({
     ok: true,
     successMessage,
     errorMessage: configuredError,
-    replyTimePromise: replyPromise || undefined,
     thankYouHeading: formSettings?.thankYouHeading || 'Your trip is in good hands',
     thankYouText:
       formSettings?.thankYouText ||

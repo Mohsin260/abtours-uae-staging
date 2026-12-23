@@ -70,7 +70,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
     header,
     footer,
     whatsappNumber,
-    replyTimeText,
+    thankYouText,
     colourStyle,
     analyticsId,
     travelAgencyJsonLd,
@@ -118,7 +118,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
           <main id="main">{children}</main>
           <Footer {...footer} />
           <FloatingWhatsApp number={whatsappNumber} />
-          <QuoteDrawer replyTimeText={replyTimeText} />
+          <QuoteDrawer thankYouText={thankYouText} />
           <Toast />
           <RevealObserver />
         </SiteShellProvider>

@@ -1403,6 +1403,7 @@ export interface Emirate {
     };
     goodToKnow?: {
       hidden?: boolean | null;
+      heading?: string | null;
     };
     faqs?: {
       hidden?: boolean | null;
@@ -7501,6 +7502,7 @@ export interface EmiratesSelect<T extends boolean = true> {
           | T
           | {
               hidden?: T;
+              heading?: T;
             };
         faqs?:
           | T

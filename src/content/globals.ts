@@ -38,7 +38,7 @@ export interface CMSSiteShell {
   header: HeaderProps
   footer: FooterProps
   whatsappNumber: string
-  replyTimeText: string
+  thankYouText: string
   colourStyle: Record<string, string>
   analyticsId?: string
   defaultSeoDescription?: string
@@ -53,7 +53,7 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
     header: siteData.header,
     footer: siteData.footer,
     whatsappNumber: siteData.whatsapp.number,
-    replyTimeText: siteData.replyTimeText,
+    thankYouText: '',
     colourStyle: {},
     travelAgencyJsonLd: buildTravelAgencyJsonLd({
       name: 'AB Tours UAE',
@@ -191,9 +191,9 @@ export async function getCMSSiteShell(): Promise<CMSSiteShell> {
       header,
       footer,
       whatsappNumber: contactDoc?.whatsappNumber || siteData.whatsapp.number,
-      replyTimeText:
-        formDoc?.replyTimePromise && formDoc.replyTimePromise !== '[response time]'
-          ? formDoc.replyTimePromise
+      thankYouText:
+        formDoc?.thankYouText && !formDoc.thankYouText.includes('[response time]')
+          ? formDoc.thankYouText
           : '',
       colourStyle,
       analyticsId: siteDoc?.analyticsId || undefined,
@@ -240,10 +240,6 @@ export async function getCMSSiteData(): Promise<SiteData> {
 
     return {
       ...siteData,
-      replyTimeText:
-        formDoc?.replyTimePromise && formDoc.replyTimePromise !== '[response time]'
-          ? formDoc.replyTimePromise
-          : '',
       contactDetails: {
         office: contactDoc?.officeAddress || siteData.contactDetails.office,
         phone: contactDoc?.phone || siteData.contactDetails.phone,

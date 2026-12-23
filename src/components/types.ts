@@ -78,7 +78,7 @@ export interface FloatingWhatsAppProps {
 }
 
 export interface QuoteDrawerProps {
-  replyTimeText?: string
+  thankYouText?: string
 }
 
 export interface HeroCTA {

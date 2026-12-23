@@ -83,6 +83,7 @@ export function EmirateTemplate({
     sc?.packages?.heading || `UAE packages including ${emirate.name}`
   const ticketsHeading =
     sc?.tickets?.heading || `Attraction tickets in ${emirate.name}`
+  const knowHeading = sc?.goodToKnow?.heading || `Good to know before visiting ${emirate.name}`
   const faqsHeading = sc?.faqs?.heading || `${emirate.name} — your questions`
   const enquiryHeading =
     sc?.enquiryBand?.heading ||
@@ -287,6 +288,9 @@ export function EmirateTemplate({
       {showKnow ? (
         <section className="pad-s" id="know">
           <div className="wrap">
+            <div className="head rv">
+              <h2>{knowHeading}</h2>
+            </div>
             <div className="facts rv">
               <div>
                 <span>Best time</span>

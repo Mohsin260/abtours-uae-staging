@@ -31,6 +31,8 @@ export const FormSettings: GlobalConfig = {
       type: 'text',
       label: 'Reply-time promise text (Admin only)',
       admin: {
+        // No longer used: success messages show exactly the CMS text (phase 30).
+        hidden: true,
         description: 'Optional reply-time phrase (leave blank to omit from confirmation messages).',
       },
       access: adminFieldOnly,

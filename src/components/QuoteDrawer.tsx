@@ -8,7 +8,7 @@ import { useSiteShell } from './SiteShellContext'
 import { TravelDatesField } from './TravelDatesField'
 import type { QuoteDrawerProps } from './types'
 
-export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
+export function QuoteDrawer({ thankYouText = '' }: QuoteDrawerProps) {
   const {
     drawerOpen,
     drawerItem,
@@ -37,9 +37,7 @@ export function QuoteDrawer({ replyTimeText = '' }: QuoteDrawerProps) {
   const [formError, setFormError] = useState('')
   const [successHeading, setSuccessHeading] = useState('Your trip is in good hands')
   const [successText, setSuccessText] = useState(
-    replyTimeText && replyTimeText !== '[response time]'
-      ? replyTimeText
-      : "We've received your request and our team will be in touch shortly.",
+    thankYouText.trim() || "We've received your request and our team will be in touch shortly.",
   )
 
   useEffect(() => {

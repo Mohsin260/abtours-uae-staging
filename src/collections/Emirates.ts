@@ -188,7 +188,7 @@ export const Emirates: CollectionConfig = {
       { key: 'dayTrips', label: 'Activities (formerly Day trips)', heading: true, intro: false },
       { key: 'packages', label: 'Packages', heading: true, intro: false },
       { key: 'tickets', label: 'Tickets', heading: true, intro: false },
-      { key: 'goodToKnow', label: 'Good to know', heading: false, intro: false },
+      { key: 'goodToKnow', label: 'Good to know', heading: true, intro: false },
       { key: 'faqs', label: 'FAQs', heading: true, intro: false },
       { key: 'enquiryBand', label: 'Enquiry band', heading: true, intro: true },
     ]),

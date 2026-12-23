@@ -104,7 +104,7 @@ export function EnquiryBand({
               onFromChange={setDateFrom}
               onToChange={setDateTo}
             />
-            <label className="field">
+            <label className="field full">
               Interested in
               <input
                 value={interest}

@@ -8,7 +8,6 @@ export interface EnquirySubmitResult {
   ok: boolean
   error?: string
   successMessage?: string
-  replyTimePromise?: string
   thankYouHeading?: string
   thankYouText?: string
 }

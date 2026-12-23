@@ -21,6 +21,7 @@ import * as migration_20261212_141054_phase_22_per_collection_editorial_tables f
 import * as migration_20261216_095041_phase_23_destination_important_notes from './20261216_095041_phase_23_destination_important_notes';
 import * as migration_20261217_103316_phase_24_orderable_collections from './20261217_103316_phase_24_orderable_collections';
 import * as migration_20261218_070310_phase_29_orderable_testimonials from './20261218_070310_phase_29_orderable_testimonials';
+import * as migration_20261221_153345_phase_33_good_to_know_heading from './20261221_153345_phase_33_good_to_know_heading';
 
 export const migrations = [
   {
@@ -136,6 +137,11 @@ export const migrations = [
   {
     up: migration_20261218_070310_phase_29_orderable_testimonials.up,
     down: migration_20261218_070310_phase_29_orderable_testimonials.down,
-    name: '20261218_070310_phase_29_orderable_testimonials'
+    name: '20261218_070310_phase_29_orderable_testimonials',
+  },
+  {
+    up: migration_20261221_153345_phase_33_good_to_know_heading.up,
+    down: migration_20261221_153345_phase_33_good_to_know_heading.down,
+    name: '20261221_153345_phase_33_good_to_know_heading'
   },
 ];

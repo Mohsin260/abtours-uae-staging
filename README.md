@@ -58,4 +58,3 @@ This repository is prepared for **Antigravity** to build in phases, with **Claud
 
 ### Scheduled publishing (Vercel Cron)
 `vercel.json` configures Vercel Cron jobs every 5 minutes (`*/5 * * * *`) for `/api/payload-jobs/handle-schedules` and `/api/payload-jobs/run`, authenticated with `CRON_SECRET`. **Vercel Pro** (paid team plan) is required for sub-daily cron schedules; Vercel Hobby only allows once per day.
-# abtours-uae-staging
