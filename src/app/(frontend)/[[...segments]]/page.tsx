@@ -306,6 +306,12 @@ export default async function CatchAllPage({
               price={activity.price}
               included={activity.included}
               options={activity.ticketTypes}
+              duration={activity.durationAndTransport}
+              pickup={activity.pickupNote}
+              highlights={activity.highlights}
+              goodToKnow={activity.goodToKnow}
+              gallery={activity.gallery}
+              sectionControls={activity.sectionControls}
               faqs={activity.faqs}
               extraSections={activity.extraSections}
               generalData={renderData?.general}

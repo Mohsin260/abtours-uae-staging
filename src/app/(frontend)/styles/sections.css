@@ -84,8 +84,7 @@
   color: #fff;
 }
 
-#main .ch-copy h1,
-#main .ch-copy .ch-h {
+#main .ch-copy h1 {
   font-size: clamp(60px, 9vw, 150px);
   line-height: 0.92;
   margin-top: 16px;
@@ -103,14 +102,12 @@
   transform: none;
 }
 
-.ch-slide.on .ch-copy h1,
-.ch-slide.on .ch-copy .ch-h {
+.ch-slide.on .ch-copy h1 {
   transition-delay: 0.62s;
 }
 
 .ch-slide.next .ch-copy {
-  opacity: 0;
-  pointer-events: none;
+  display: none;
 }
 
 .ch-ui {

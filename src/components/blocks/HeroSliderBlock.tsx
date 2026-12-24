@@ -149,15 +149,7 @@ export function HeroSliderBlock({
             />
             <div className="ch-copy">
               <span className="eyebrow">{slide.locationLabel}</span>
-              {index === 0 ? (
-                <h1 className="ch-h" aria-hidden={!isOn}>
-                  {slide.headline}
-                </h1>
-              ) : (
-                <h2 className="ch-h" aria-hidden={!isOn}>
-                  {slide.headline}
-                </h2>
-              )}
+              {isOn ? <h1>{slide.headline}</h1> : <h2 aria-hidden="true">{slide.headline}</h2>}
             </div>
           </div>
         )

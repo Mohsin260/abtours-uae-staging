@@ -17,6 +17,7 @@ import type {
   ExtraSectionBlock,
   MediaAsset,
   PriceInfo,
+  SectionControlItem,
 } from '@/content/types'
 
 export interface ItemDetailTemplateProps {
@@ -28,6 +29,12 @@ export interface ItemDetailTemplateProps {
   price: PriceInfo
   included: string[]
   options: Array<{ name: string; description?: string }>
+  duration?: string
+  pickup?: string
+  highlights?: string[]
+  goodToKnow?: string[]
+  gallery?: MediaAsset[]
+  sectionControls?: Record<string, SectionControlItem>
   faqs?: FAQItem[]
   extraSections?: ExtraSectionBlock[]
   generalData?: GeneralBlockContextData
@@ -48,6 +55,12 @@ export function ItemDetailTemplate({
   price,
   included,
   options,
+  duration,
+  pickup,
+  highlights = [],
+  goodToKnow = [],
+  gallery = [],
+  sectionControls: sc,
   faqs = [],
   extraSections,
   generalData,
@@ -64,8 +77,25 @@ export function ItemDetailTemplate({
   const note = isActivity ? ACTIVITIES_NOTE : TICKETS_NOTE
   const quoteItem = `${isActivity ? 'Activity' : 'Tickets'}: ${title}`
 
+  const showFacts = !sc?.keyFacts?.hidden
+  const showGallery = !sc?.gallery?.hidden && gallery.length > 0
   const factsCount =
-    (emirate ? 1 : 0) + (optionSummary ? 1 : 0) + 1
+    (duration ? 1 : 0) +
+    (pickup ? 1 : 0) +
+    (emirate ? 1 : 0) +
+    (optionSummary ? 1 : 0) +
+    1
+
+  const showHighlightsAndIncluded = !sc?.highlightsAndIncluded?.hidden
+  const showHighlights = showHighlightsAndIncluded && highlights.length > 0
+  const showIncluded = showHighlightsAndIncluded && included.length > 0
+  const showOptions = options.length > 0
+  const showGoodToKnow = goodToKnow.length > 0
+  const boxCount = [showHighlights, showIncluded, showOptions, showGoodToKnow].filter(
+    Boolean,
+  ).length
+  // An odd last box fills the row instead of leaving a gap beside it.
+  const goodToKnowSpan = boxCount % 2 === 1 ? '1 / -1' : undefined
 
   return (
     <>
@@ -84,33 +114,57 @@ export function ItemDetailTemplate({
       <section className="pad">
         <div className="wrap detail">
           <div>
-            <div
-              className="facts c7facts rv"
-              style={{ '--n': factsCount } as React.CSSProperties}
-            >
-              {emirate ? (
+            {showFacts ? (
+              <div
+                className="facts c7facts rv"
+                style={{ '--n': factsCount } as React.CSSProperties}
+              >
+                {duration ? (
+                  <div>
+                    <span>Duration</span>
+                    <b>{duration}</b>
+                  </div>
+                ) : null}
+                {pickup ? (
+                  <div>
+                    <span>Pickup</span>
+                    <b>{pickup}</b>
+                  </div>
+                ) : null}
+                {emirate ? (
+                  <div>
+                    <span>Emirate</span>
+                    <b>{emirate}</b>
+                  </div>
+                ) : null}
+                {optionSummary ? (
+                  <div>
+                    <span>{optionFactLabel}</span>
+                    <b>{optionSummary}</b>
+                  </div>
+                ) : null}
                 <div>
-                  <span>Emirate</span>
-                  <b>{emirate}</b>
+                  <span>Price</span>
+                  <b>
+                    <PriceDisplay price={price} />
+                  </b>
                 </div>
-              ) : null}
-              {optionSummary ? (
-                <div>
-                  <span>{optionFactLabel}</span>
-                  <b>{optionSummary}</b>
-                </div>
-              ) : null}
-              <div>
-                <span>Price</span>
-                <b>
-                  <PriceDisplay price={price} />
-                </b>
               </div>
-            </div>
+            ) : null}
 
-            {included.length > 0 || options.length > 0 ? (
+            {boxCount > 0 ? (
               <div className="inc rv c7inc">
-                {included.length > 0 ? (
+                {showHighlights ? (
+                  <div style={{ background: 'var(--sand)' }}>
+                    <b>Highlights</b>
+                    <ul>
+                      {highlights.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {showIncluded ? (
                   <div style={{ background: 'var(--tint-green)' }}>
                     <b>What’s included</b>
                     <ul>
@@ -120,7 +174,7 @@ export function ItemDetailTemplate({
                     </ul>
                   </div>
                 ) : null}
-                {options.length > 0 ? (
+                {showOptions ? (
                   <div style={{ background: 'var(--sand)' }}>
                     <b>{optionsLabel}</b>
                     <ul>
@@ -133,6 +187,41 @@ export function ItemDetailTemplate({
                     </ul>
                   </div>
                 ) : null}
+                {showGoodToKnow ? (
+                  <div
+                    style={{
+                      background: 'var(--sand)',
+                      gridColumn: goodToKnowSpan,
+                    }}
+                  >
+                    <b>Good to know</b>
+                    <ul>
+                      {goodToKnow.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
+            {showGallery ? (
+              <div className="grid-2 rv" style={{ marginTop: '36px' }}>
+                {gallery.map((photo, idx) => (
+                  <div
+                    key={idx}
+                    className="ph wide"
+                    style={{ position: 'relative' }}
+                  >
+                    <Image
+                      src={photo.url}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 600px) 100vw, 50vw"
+                      style={{ objectFit: 'cover' }}
+                    />
+                  </div>
+                ))}
               </div>
             ) : null}
 
